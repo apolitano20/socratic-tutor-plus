@@ -55,14 +55,14 @@ learner's actual subskills and scores. Bold the current subskill. Show unassesse
 levels as a dash and label them "Not assessed". Use a short list if tables are
 unavailable. Avoid character bars and code blocks.
 
-**Database indexes** ? 50% overall ? Target 4/5
+**Database indexes** · 50% overall · Target 4/5
 
 | Subskill | Level | Status |
 | --- | ---: | --- |
 | Index lookups | 4/5 | At target |
 | **Composite indexes** | **3/5** | **Current focus** |
 | Query plans | 1/5 | Learning |
-| Index maintenance | ? | Not assessed |
+| Index maintenance | — | Not assessed |
 
 Show the map after every level change and whenever the user asks for progress.
 
