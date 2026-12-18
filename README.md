@@ -1,23 +1,62 @@
 # Socratic Tutor Plus
 
-A Claude skill for practising a subject one question at a time. I used it while preparing for the IAPP Artificial Intelligence Governance Professional (AIGP) exam to find gaps in my understanding and revisit difficult topics.
+A skill that turns an AI assistant into a personal tutor for any subject. It asks one question at a time, adapts to your answers, and comes back to the parts you found difficult.
 
-Adapted from Jane Street’s [socratic-tutor](https://github.com/janestreet/agent_skills). This independent adaptation has no affiliation with Jane Street or the IAPP.
+> Teach me how database indexes work. I can write SQL, but I want to understand why a query planner might ignore an index.
 
-## Try it
+The tutor starts by asking what you want to learn and how far you want to go. After a few diagnostic questions, it builds a map of your skills and rates each one from 0 (unfamiliar) to 5 (can teach it).
 
-For Claude Code, copy the folder containing SKILL.md and LICENSE.md into `~/.claude/skills/socratic-tutor-plus/`. For a chat session, paste the instructions below the front matter in SKILL.md. Then ask something like this.
+If you're new to a topic, the tutor walks you through an example. As you improve, it gives fewer hints and asks you to predict outcomes, explain your reasoning, and handle exceptions. It revisits mistakes at spaced intervals and finishes with a mixed assessment.
 
-> Quiz me on human oversight in AI governance. Start with a short diagnostic, then give me a scenario and ask me to explain my reasoning. Revisit anything I struggle with.
+## How to use
 
-The tutor guides you through examples, adjusts the level of support, and revisits topics over time. Try **show progress**, **harder**, **easier**, or **save state**.
+### Claude
 
-## Study notes and privacy
+1. [Download the ZIP](https://github.com/apolitano20/socratic-tutor-plus/archive/refs/heads/main.zip) and extract it.
+2. Rename the extracted folder containing `SKILL.md` to `socratic-tutor-plus`. Compress that folder into a ZIP so the file inside is `socratic-tutor-plus/SKILL.md`.
+3. In [Claude](https://claude.ai/plugins), select **Plugins → Add → Upload plugin** and upload your ZIP. If your sidebar shows **Customize**, use **Customize → Skills → + → Create skill → Upload a skill** instead.
+4. Start a chat and ask Claude to teach you a topic using Socratic Tutor Plus.
 
-With file access, the tutor can write progress notes to `.tutor/` in your working directory. Keep those notes private. Without file access, use **save state** and paste the summary into a later session.
+[Claude's guide to custom skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
-This repository contains tutoring instructions only. It includes no exam questions or course materials. Check generated answers against authoritative sources and use only materials you have permission to share.
+### Claude Code
 
-## License
+To install for your user account, run this in a terminal with Git installed (macOS, Linux, or Windows PowerShell).
 
-[MIT](LICENSE.md). The original Jane Street copyright and permission notice are included.
+```sh
+git clone https://github.com/apolitano20/socratic-tutor-plus.git "$HOME/.claude/skills/socratic-tutor-plus"
+```
+
+For a single project, use `.claude/skills/socratic-tutor-plus` inside the project instead. In Claude Code, start a session with a prompt like this.
+
+```text
+/socratic-tutor-plus Teach me Bayes' theorem using medical screening examples.
+```
+
+[Claude Code skills documentation](https://code.claude.com/docs/en/skills)
+
+### Other agents and chatbots
+
+If your agent supports [Agent Skills](https://agentskills.io), copy the folder containing [SKILL.md](SKILL.md) into its skills directory.
+
+For a plain chatbot, open [the raw instructions](https://raw.githubusercontent.com/apolitano20/socratic-tutor-plus/main/SKILL.md). Copy everything from the heading `# Socratic Tutor Plus` onward into a new chat, then describe what you want to learn.
+
+## During a session
+
+| Say | What happens |
+| --- | --- |
+| `show progress` | See the current skill map. |
+| `harder` or `easier` | Adjust the difficulty. |
+| `just tell me` | Get a direct explanation for the current question. |
+| `break` or `stop` | Pause the session. |
+| `save state` | Get a summary you can carry into another chat. |
+
+With file access, the tutor saves progress in `.tutor/<topic-slug>.md` in your working directory. Return to the same directory to pick up where you left off. Keep these notes private, especially in shared projects.
+
+Without file access, ask for `save state` before closing the chat. Start your next session with `resume from:` followed by the saved summary.
+
+## Prior art and license
+
+Adapted from Jane Street's [socratic-tutor](https://github.com/janestreet/agent_skills). This version adjusts guidance to your level, asks how confident you are in harder answers, and tracks misconceptions so you can test them again later.
+
+[MIT license](LICENSE.md). This is an independent adaptation with no affiliation with Jane Street.
