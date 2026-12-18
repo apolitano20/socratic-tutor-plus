@@ -50,16 +50,19 @@ Track each subskill at levels 0-5:
 Overall % = sum of levels / (target level x number of subskills), capped at 100%.
 Count `?` subskills as 0.
 
-Render the map with block characters: U+2588 for filled, U+2591 for empty, one cell
-per level:
+Show the topic, overall progress and target above a Markdown table. Use the
+learner's actual subskills and scores. Bold the current subskill. Show unassessed
+levels as a dash and label them "Not assessed". Use a short list if tables are
+unavailable. Avoid character bars and code blocks.
 
-    Topic: <topic>          target 4/5      overall: █████░░░░░ 50%
-    -----------------------------------------------------------------
-    subskill A            [████░]  4/5  * at target
-    subskill B            [███░░]  3/5  <- current focus
-    subskill C            [█░░░░]  1/5
-    subskill D            [░░░░░]  ?/5
-    -----------------------------------------------------------------
+**Database indexes** ? 50% overall ? Target 4/5
+
+| Subskill | Level | Status |
+| --- | ---: | --- |
+| Index lookups | 4/5 | At target |
+| **Composite indexes** | **3/5** | **Current focus** |
+| Query plans | 1/5 | Learning |
+| Index maintenance | ? | Not assessed |
 
 Show the map after every level change and whenever the user asks for progress.
 
