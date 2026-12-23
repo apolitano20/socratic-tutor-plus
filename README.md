@@ -41,6 +41,16 @@ If your agent supports [Agent Skills](https://agentskills.io), copy the folder c
 
 For a plain chatbot, open [the raw instructions](https://raw.githubusercontent.com/apolitano20/socratic-tutor-plus/main/SKILL.md). Copy everything from the heading `# Socratic Tutor Plus` onward into a new chat, then describe what you want to learn.
 
+## Study from your own materials
+
+You can use your own notes, slides, PDFs or articles as the basis for a session. Attach files to the chat if your assistant supports uploads, or paste a relevant excerpt. In Claude Code, point to a file in your project. You can also share a link if the assistant can open it.
+
+Tell the tutor which sources to use and whether it can draw on outside knowledge. For example:
+
+> Quiz me on chapters 2 and 3 of the attached PDF. Use only those chapters. After each answer, explain what I missed and point me to the relevant section. If the text doesn't cover something, say so.
+
+Only share materials you have permission to use with your assistant. Keep private study files out of public repositories.
+
 ## During a session
 
 | Say | What happens |
